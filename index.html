@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="UTF-8">
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin: 0;
+      padding: 16px;
+      background-color: transparent;
+    }
+    .box {
+      background: #f7f6f3;
+      border: 1px solid #e0e0e0;
+      border-radius: 10px;
+      padding: 18px 22px;
+      width: 100%;
+      max-width: 420px;
+      text-align: center;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+    }
+    .box h3 {
+      margin: 0 0 12px 0;
+      font-size: 16px;
+      color: #37352f;
+    }
+    input[type="password"] {
+      width: 60%;
+      padding: 8px 12px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      font-size: 14px;
+      outline: none;
+    }
+    button {
+      padding: 8px 14px;
+      background-color: #2383e2;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      margin-left: 6px;
+    }
+    button:hover { background-color: #1a6ec4; }
+    .error {
+      color: #e03e3e;
+      font-size: 13px;
+      margin-top: 8px;
+      display: none;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="box">
+    <h3>🔐 Accés als solucionaris</h3>
+    <input type="password" id="passInput" placeholder="Introdueix el codi del tema...">
+    <button onclick="checkPass()">Entrar</button>
+    <p id="errorMsg" class="error">Codi incorrecte. Torna-ho a provar.</p>
+  </div>
+
+  <script>
+    // AFEGEIX AQUÍ TANTES CONTRASENYES I PÀGINES COM VULGUIS
+    const SOLUCIONS = {
+      "1324": "https://sites.google.com/xtec.cat/sol-electronica-analgica/sol1",
+      "digital4t":   "https://sites.google.com/el-teu-domini/el-teu-site/solucions-u2",
+      "robots4t":    "https://sites.google.com/el-teu-domini/el-teu-site/solucions-u3"
+    };
+
+    function checkPass() {
+      const input = document.getElementById("passInput").value.trim();
+      const errorMsg = document.getElementById("errorMsg");
+
+      if (SOLUCIONS[input]) {
+        errorMsg.style.display = "none";
+        document.getElementById("passInput").value = "";
+        // Obre directament la pàgina en una pestanya nova
+        window.open(SOLUCIONS[input], "_blank");
+      } else {
+        errorMsg.style.display = "block";
+      }
+    }
+
+    document.getElementById("passInput").addEventListener("keypress", function(e) {
+      if (e.key === "Enter") checkPass();
+    });
+  </script>
+
+</body>
+</html>
